@@ -451,7 +451,7 @@
                 Background="#1BD96A"
                 Foreground="#000000"
                 FontWeight="Bold"
-                Tag="https://github.com/NotMonk1/NotMonk.Client/releases/latest/download/NotMonk.Client.dll"
+                Tag="https://github.com/NotMonk1/Monana/Blob/Main/Info&amp;License.md"
                 Click="Link_Click" />
         <Grid x:Name="WarningOverlay"
               IsVisible="False"
