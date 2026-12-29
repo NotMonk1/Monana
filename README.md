@@ -3,7 +3,7 @@
   <br>
   <i>Powered by AVAUIDesigner v1.0</i>
   <br>
-    A [Modrinth](https://modrinth.com/) inspired mod manager for Gorilla Tag
+    A Modrinth inspired mod manager for Gorilla Tag
 </p>
 
 # ❓ What is Monana
