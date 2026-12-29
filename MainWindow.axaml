@@ -1,0 +1,536 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Monana.MainWindow"
+        Width="1040"
+        Height="640"
+        MinWidth="820"
+        MinHeight="460"
+        Title="Monana"
+        Background="#16181C"
+        Opened="Window_Opened">
+    <Grid RowDefinitions="Auto,*,Auto">
+        <Border Padding="24,14" BorderThickness="0,0,0,1" Background="#1D1F23" BorderBrush="#34363C">
+            <Grid Width="1001" Height="26" VerticalAlignment="Center" ColumnDefinitions="Auto,*,Auto">
+                <StackPanel VerticalAlignment="Center" Orientation="Horizontal" Spacing="10">
+                    <Border Padding="8,3" VerticalAlignment="Center" CornerRadius="8" Background="#27292E" />
+                </StackPanel>
+                <StackPanel HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            Orientation="Horizontal"
+                            Spacing="8"
+                            Grid.Column="2" />
+            </Grid>
+        </Border>
+        <Grid Margin="24,20,24,0" ColumnDefinitions="260,*" Row="1">
+            <Border Padding="16" VerticalAlignment="Top" CornerRadius="16" Background="#27292E">
+                <StackPanel Spacing="10">
+                    <TextBlock Text="Game folder" Foreground="White" FontWeight="SemiBold" />
+                    <TextBox x:Name="GamePathBox"
+                             Watermark="Gorilla Tag folder"
+                             TextChanged="GamePathBox_TextChanged" />
+                    <Button HorizontalContentAlignment="Center"
+                            Content="Browse"
+                            CornerRadius="10"
+                            Click="Browse_Click" />
+                    <TextBlock Margin="0,6,0,0"
+                               Text="Installed loaders"
+                               Foreground="#96A2B0"
+                               FontSize="12"
+                               FontWeight="SemiBold" />
+                    <WrapPanel>
+                        <Border x:Name="BepInExBadge" Padding="10,5" CornerRadius="10" Background="#34363C">
+                            <TextBlock x:Name="BepInExBadgeText"
+                                       Text="BepInEx"
+                                       Foreground="#7A7A7A"
+                                       FontSize="12" />
+                        </Border>
+                        <Border x:Name="MelonLoaderBadge"
+                                Margin="6,0,0,0"
+                                Padding="10,5"
+                                CornerRadius="10"
+                                Background="#34363C">
+                            <TextBlock x:Name="MelonLoaderBadgeText"
+                                       Text="MelonLoader"
+                                       Foreground="#7A7A7A"
+                                       FontSize="12" />
+                        </Border>
+                    </WrapPanel>
+                    <TextBlock Margin="0,4,0,0"
+                               Text="You are using"
+                               Foreground="White"
+                               FontSize="12"
+                               FontWeight="SemiBold" />
+                    <ComboBox x:Name="LoaderModeBox"
+                              Height="36"
+                              CornerRadius="10"
+                              Background="#34363C"
+                              Foreground="White"
+                              VerticalContentAlignment="Center"
+                              SelectionChanged="LoaderModeBox_SelectionChanged">
+                        <ComboBoxItem Content="Auto (detected)" IsSelected="True" Tag="Auto" />
+                        <ComboBoxItem Content="BepInEx" Tag="BepInEx" />
+                        <ComboBoxItem Content="MelonLoader" Tag="MelonLoader" />
+                    </ComboBox>
+                    <TextBlock x:Name="ActiveLoaderText"
+                               Text="Active loader: auto-detecting..."
+                               Foreground="#96A2B0"
+                               FontSize="11"
+                               TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+            <Grid Margin="16,0,0,0" RowDefinitions="Auto,Auto,*" Column="1">
+                <TextBox Height="42"
+                         VerticalContentAlignment="Center"
+                         Watermark="Search mods..."
+                         CornerRadius="12"
+                         TextChanged="Search_Changed" />
+                <Border x:Name="UpdateBanner"
+                        Margin="0,10,0,0"
+                        Padding="14,10"
+                        CornerRadius="12"
+                        BorderThickness="1"
+                        IsVisible="False"
+                        Background="#0D3B22"
+                        BorderBrush="#1BD96A"
+                        Grid.Row="1">
+                    <Grid VerticalAlignment="Center" ColumnDefinitions="*,Auto">
+                        <StackPanel VerticalAlignment="Center" Spacing="2">
+                            <TextBlock x:Name="UpdateBannerTitle"
+                                       Text="New Monana version available"
+                                       Foreground="#1BD96A"
+                                       FontSize="13"
+                                       FontWeight="Bold" />
+                            <TextBlock x:Name="UpdateBannerSubtitle"
+                                       Text=""
+                                       Foreground="#C9F5DA"
+                                       FontSize="12"
+                                       TextWrapping="Wrap" />
+                        </StackPanel>
+                        <StackPanel Margin="12,0,0,0"
+                                    VerticalAlignment="Center"
+                                    Orientation="Horizontal"
+                                    Spacing="8"
+                                    Grid.Column="1">
+                            <Button Padding="12,7"
+                                    Content="Download"
+                                    CornerRadius="10"
+                                    Background="#1BD96A"
+                                    Foreground="#000000"
+                                    FontSize="12"
+                                    FontWeight="Bold"
+                                    Click="DownloadUpdate_Click" />
+                            <Button Padding="10,7"
+                                    Content="Later"
+                                    CornerRadius="10"
+                                    Background="#1A5C38"
+                                    Foreground="#FFFFFF"
+                                    FontSize="12"
+                                    Click="DismissUpdate_Click" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+                <ScrollViewer Margin="0,12,0,0" AllowAutoHide="False" Grid.Row="2">
+                    <StackPanel x:Name="ModList" Margin="0,0,12,12" Spacing="12">
+                        <Border Padding="16"
+                                CornerRadius="16"
+                                Background="#27292E"
+                                Tag="NotMonk Client NotMonk1 mod menu cheat">
+                            <Grid ColumnDefinitions="Auto,*,Auto">
+                                <Border Width="80"
+                                        Height="80"
+                                        VerticalAlignment="Center"
+                                        CornerRadius="16"
+                                        Background="#34363C"
+                                        ClipToBounds="True">
+                                    <Image Width="70"
+                                           Height="70"
+                                           Margin="10"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"
+                                           Source="/Assets/Icons/NMC.png" />
+                                </Border>
+                                <StackPanel Margin="16,0" Spacing="6" Grid.Column="1">
+                                    <WrapPanel>
+                                        <TextBlock Text="NotMonk Client"
+                                                   Foreground="White"
+                                                   FontSize="18"
+                                                   FontWeight="Bold" />
+                                        <TextBlock Margin="8,0,0,0"
+                                                   VerticalAlignment="Bottom"
+                                                   Text="by NotMonk1"
+                                                   Foreground="#96A2B0" />
+                                    </WrapPanel>
+                                    <TextBlock Text="A stupid Gorilla Tag mod menu // MADE BY THIS APP'S OWNER!!"
+                                               Foreground="#B0BAC5"
+                                               TextWrapping="Wrap" />
+                                    <WrapPanel>
+                                        <Border Margin="0,0,6,6"
+                                                Padding="10,3"
+                                                CornerRadius="10"
+                                                Background="#34363C">
+                                            <TextBlock Text="Menu" Foreground="#B0BAC5" FontSize="12" />
+                                        </Border>
+                                        <Border Margin="0,0,6,6"
+                                                Padding="10,3"
+                                                CornerRadius="10"
+                                                Background="#34363C">
+                                            <TextBlock Text="Cheat" Foreground="#B0BAC5" FontSize="12" />
+                                        </Border>
+                                        <Border Margin="0,0,6,6"
+                                                Padding="10,3"
+                                                CornerRadius="10"
+                                                Background="#34363C">
+                                            <TextBlock Text="BepInEx" Foreground="#B0BAC5" FontSize="12" />
+                                        </Border>
+                                        <Border Margin="0,0,6,6"
+                                                Padding="10,3"
+                                                CornerRadius="10"
+                                                Background="#34363C">
+                                            <TextBlock Text="Injector" Foreground="#B0BAC5" FontSize="12" />
+                                        </Border>
+                                    </WrapPanel>
+                                </StackPanel>
+                                <StackPanel Spacing="8" Grid.Column="2">
+                                    <Button Width="110"
+                                            Height="40"
+                                            HorizontalContentAlignment="Center"
+                                            VerticalContentAlignment="Center"
+                                            Content="Install"
+                                            CornerRadius="12"
+                                            Background="#1BD96A"
+                                            Foreground="#000000"
+                                            FontWeight="Bold"
+                                            Tag="https://github.com/NotMonk1/NotMonk.Client/releases/latest/download/NotMonk.Client.dll"
+                                            Click="Install_Click" />
+                                    <Button Width="110"
+                                            Height="40"
+                                            HorizontalContentAlignment="Center"
+                                            VerticalContentAlignment="Center"
+                                            Content="GitHub"
+                                            CornerRadius="12"
+                                            Background="#0D6532"
+                                            Foreground="#000000"
+                                            FontWeight="Bold"
+                                            Tag="https://github.com/NotMonk1/NotMonk.Client/"
+                                            Click="Link_Click" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                        <Border Padding="16"
+                                CornerRadius="16"
+                                Background="#27292E"
+                                Tag="Panel. The_MNC mod menu utility">
+                            <Grid ColumnDefinitions="Auto,*,Auto">
+                                <Border Width="80"
+                                        Height="80"
+                                        VerticalAlignment="Top"
+                                        CornerRadius="16"
+                                        Background="#34363C"
+                                        ClipToBounds="True">
+                                    <Image Stretch="UniformToFill" Source="/Assets/Icons/Panel_avatar.gif" />
+                                </Border>
+                                <StackPanel Margin="16,0" Spacing="6" Grid.Column="1">
+                                    <WrapPanel>
+                                        <TextBlock Text="Panel."
+                                                   Foreground="White"
+                                                   FontSize="18"
+                                                   FontWeight="Bold" />
+                                        <TextBlock Margin="8,0,0,0"
+                                                   VerticalAlignment="Bottom"
+                                                   Text="by The_MNC"
+                                                   Foreground="#96A2B0" />
+                                    </WrapPanel>
+                                    <TextBlock Text="A stupid Gorilla Tag mod menu"
+                                               Foreground="#B0BAC5"
+                                               TextWrapping="Wrap" />
+                                    <WrapPanel>
+                                        <Border Margin="0,0,6,6"
+                                                Padding="10,3"
+                                                CornerRadius="10"
+                                                Background="#34363C">
+                                            <TextBlock Text="Menu" Foreground="#B0BAC5" FontSize="12" />
+                                        </Border>
+                                        <Border Margin="0,0,6,6"
+                                                Padding="10,3"
+                                                CornerRadius="10"
+                                                Background="#34363C">
+                                            <TextBlock Text="Utility" Foreground="#B0BAC5" FontSize="12" />
+                                        </Border>
+                                        <Border Margin="0,0,6,6"
+                                                Padding="10,3"
+                                                CornerRadius="10"
+                                                Background="#34363C">
+                                            <TextBlock Text="External / Inject Only"
+                                                       Foreground="#B0BAC5"
+                                                       FontSize="12" />
+                                        </Border>
+                                        <Border Margin="0,0,6,6"
+                                                Padding="10,3"
+                                                CornerRadius="10"
+                                                Background="#34363C">
+                                            <TextBlock Text="BepInEx" Foreground="#B0BAC5" FontSize="12" />
+                                        </Border>
+                                    </WrapPanel>
+                                </StackPanel>
+                                <StackPanel Spacing="8" Grid.Column="2">
+                                    <Button Width="110"
+                                            Height="40"
+                                            HorizontalContentAlignment="Center"
+                                            VerticalContentAlignment="Center"
+                                            Content="Discord"
+                                            CornerRadius="12"
+                                            Background="#1BD96A"
+                                            Foreground="#000000"
+                                            FontWeight="Bold"
+                                            Tag="https://discord.gg/J4XW8w2mqY"
+                                            Click="Link_Click" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                        <Border Padding="16"
+                                CornerRadius="16"
+                                Background="#27292E"
+                                Tag="NotMonk Client NotMonk1 mod menu cheat">
+                            <Grid ColumnDefinitions="Auto,*,Auto">
+                                <Border Width="80"
+                                        Height="80"
+                                        VerticalAlignment="Center"
+                                        CornerRadius="16"
+                                        Background="#34363C"
+                                        ClipToBounds="True">
+                                    <Image Width="70"
+                                           Height="70"
+                                           Margin="10"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"
+                                           Source="/Assets/Icons/iisStupidMenu^2.png" />
+                                </Border>
+                                <StackPanel Margin="16,0" Spacing="6" Grid.Column="1">
+                                    <WrapPanel>
+                                        <TextBlock Text="ii's Stupid Menu"
+                                                   Foreground="White"
+                                                   FontSize="18"
+                                                   FontWeight="Bold" />
+                                        <TextBlock Margin="8,0,0,0"
+                                                   VerticalAlignment="Bottom"
+                                                   Text="by iiDk / goldentrophy"
+                                                   Foreground="#96A2B0" />
+                                    </WrapPanel>
+                                    <TextBlock Text="A mod menu for Gorilla Tag with over 2000+ mods"
+                                               Foreground="#B0BAC5"
+                                               TextWrapping="Wrap" />
+                                    <WrapPanel>
+                                        <Border Margin="0,0,6,6"
+                                                Padding="10,3"
+                                                CornerRadius="10"
+                                                Background="#34363C">
+                                            <TextBlock Text="Menu" Foreground="#B0BAC5" FontSize="12" />
+                                        </Border>
+                                        <Border Margin="0,0,6,6"
+                                                Padding="10,3"
+                                                CornerRadius="10"
+                                                Background="#34363C">
+                                            <TextBlock Text="Cheat" Foreground="#B0BAC5" FontSize="12" />
+                                        </Border>
+                                        <Border Margin="0,0,6,6"
+                                                Padding="10,3"
+                                                CornerRadius="10"
+                                                Background="#34363C">
+                                            <TextBlock Text="SOME Utility"
+                                                       Foreground="#B0BAC5"
+                                                       FontSize="12" />
+                                        </Border>
+                                        <Border Margin="0,0,6,6"
+                                                Padding="10,3"
+                                                CornerRadius="10"
+                                                Background="#34363C">
+                                            <TextBlock Text="BepInEx" Foreground="#B0BAC5" FontSize="12" />
+                                        </Border>
+                                    </WrapPanel>
+                                </StackPanel>
+                                <StackPanel Spacing="8" Grid.Column="2">
+                                    <Button Width="110"
+                                            Height="40"
+                                            HorizontalContentAlignment="Center"
+                                            VerticalContentAlignment="Center"
+                                            Content="Install"
+                                            CornerRadius="12"
+                                            Background="#1BD96A"
+                                            Foreground="#000000"
+                                            FontWeight="Bold"
+                                            Tag="https://tianjo.cc/goldentrophy/iis.Stupid.Menu/releases/download/latest/iis_Stupid_Menu.dll"
+                                            Click="Install_Click" />
+                                    <Button Width="110"
+                                            Height="40"
+                                            HorizontalContentAlignment="Center"
+                                            VerticalContentAlignment="Center"
+                                            Content="Source"
+                                            CornerRadius="12"
+                                            Background="#0D6532"
+                                            Foreground="#000000"
+                                            FontWeight="Bold"
+                                            Tag="https://tianjo.cc/goldentrophy/iis.Stupid.Menu"
+                                            Click="Link_Click" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+                <Button x:Name="UpdateBadgeButton"
+                        Width="162"
+                        Height="31"
+                        Margin="-272,454,0,0"
+                        Padding="12,7"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Top"
+                        VerticalContentAlignment="Center"
+                        CornerRadius="12"
+                        BorderThickness="1"
+                        Cursor="Hand"
+                        Background="#27292E"
+                        BorderBrush="#34363C"
+                        Grid.Row="2"
+                        Click="UpdateBadge_Click" />
+                <TextBlock x:Name="UpdateStatusText"
+                           Width="136"
+                           Height="15"
+                           Margin="-259,462,0,0"
+                           HorizontalAlignment="Left"
+                           VerticalAlignment="Top"
+                           Text="Checking for updates..."
+                           Foreground="#B0BAC5"
+                           FontSize="12"
+                           FontWeight="SemiBold"
+                           Grid.Row="2" />
+            </Grid>
+            <TextBlock x:Name="CurrentVersionText"
+                       Width="35"
+                       Height="16"
+                       Margin="130,464,0,0"
+                       HorizontalAlignment="Left"
+                       VerticalAlignment="Top"
+                       Text="v1.0.0"
+                       Foreground="#96A2B0"
+                       FontSize="12"
+                       FontWeight="SemiBold" />
+            <Button x:Name="CheckUpdatesButton"
+                    Width="118"
+                    Height="31"
+                    Margin="8,456,0,0"
+                    Padding="14,7"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Top"
+                    VerticalContentAlignment="Center"
+                    Content="Check updates"
+                    CornerRadius="12"
+                    Background="#34363C"
+                    Foreground="White"
+                    FontSize="12"
+                    FontWeight="SemiBold"
+                    Click="CheckUpdates_Click" />
+        </Grid>
+        <TextBlock x:Name="StatusText" Margin="24,10" Foreground="#96A2B0" TextWrapping="Wrap" Grid.Row="2" />
+        <TextBlock Width="240"
+                   Height="16"
+                   Margin="112,20,0,0"
+                   HorizontalAlignment="Left"
+                   VerticalAlignment="Top"
+                   Text="- Inspired by Morinth "
+                   Foreground="#7A7A7A"
+                   FontSize="14"
+                   FontWeight="Bold" />
+        <Button Width="120"
+                Height="40"
+                Margin="904,8,0,0"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Top"
+                HorizontalContentAlignment="Center"
+                VerticalContentAlignment="Center"
+                Content="Info / License"
+                CornerRadius="12"
+                Background="#1BD96A"
+                Foreground="#000000"
+                FontWeight="Bold"
+                Tag="https://github.com/NotMonk1/NotMonk.Client/releases/latest/download/NotMonk.Client.dll"
+                Click="Link_Click" />
+        <Grid x:Name="WarningOverlay"
+              IsVisible="False"
+              Background="#B8000000"
+              Row="0"
+              RowSpan="3"
+              ZIndex="100">
+            <Border Width="500"
+                    Padding="24"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    CornerRadius="16"
+                    BorderThickness="1.5"
+                    Background="#27292E"
+                    BorderBrush="#F5C542">
+                <StackPanel Spacing="12">
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <Border Width="32" Height="32" CornerRadius="10" Background="#3A3018">
+                            <TextBlock HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       Text="!"
+                                       Foreground="#F5C542"
+                                       FontSize="20"
+                                       FontWeight="Bold" />
+                        </Border>
+                        <TextBlock x:Name="WarningTitle"
+                                   VerticalAlignment="Center"
+                                   Text="Loader mismatch"
+                                   Foreground="White"
+                                   FontSize="18"
+                                   FontWeight="Bold"
+                                   TextWrapping="Wrap" />
+                    </StackPanel>
+                    <TextBlock x:Name="WarningMessage"
+                               Foreground="#D6DCE4"
+                               FontSize="13"
+                               TextWrapping="Wrap" />
+                    <Border Padding="10,8" CornerRadius="10" Background="#1D1F23">
+                        <TextBlock x:Name="WarningDetail"
+                                   Foreground="#96A2B0"
+                                   FontSize="12"
+                                   TextWrapping="Wrap" />
+                    </Border>
+                    <StackPanel Margin="0,4,0,0"
+                                HorizontalAlignment="Right"
+                                Orientation="Horizontal"
+                                Spacing="10">
+                        <Button Width="100"
+                                Height="38"
+                                HorizontalContentAlignment="Center"
+                                VerticalContentAlignment="Center"
+                                Content="Cancel"
+                                CornerRadius="10"
+                                Background="#34363C"
+                                Foreground="White"
+                                FontWeight="SemiBold"
+                                Click="WarningCancel_Click" />
+                        <Button x:Name="WarningConfirmButton"
+                                Width="150"
+                                Height="38"
+                                HorizontalContentAlignment="Center"
+                                VerticalContentAlignment="Center"
+                                Content="Install anyway"
+                                CornerRadius="10"
+                                Background="#F5C542"
+                                Foreground="#16181C"
+                                FontWeight="Bold"
+                                Click="WarningConfirm_Click" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+        <TextBlock Width="103"
+                   Margin="24,16,0,0"
+                   HorizontalAlignment="Left"
+                   VerticalAlignment="Top"
+                   Text="Monana"
+                   Foreground="#1BD96A"
+                   FontSize="22"
+                   FontWeight="Bold" />
+    </Grid>
+</Window>
